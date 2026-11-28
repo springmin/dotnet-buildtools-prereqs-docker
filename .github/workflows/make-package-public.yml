@@ -1,0 +1,20 @@
+name: make openharmony package public
+
+on:
+  workflow_dispatch:
+
+permissions:
+  packages: write
+
+jobs:
+  make-public:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set GHCR package visibility
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          gh api -X PATCH /user/packages/container/dotnet-buildtools-prereqs \
+            -f visibility=public
+          gh api /user/packages/container/dotnet-buildtools-prereqs --jq '.visibility'
