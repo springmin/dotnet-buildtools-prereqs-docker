@@ -15,6 +15,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eux
-          gh api -X PATCH /users/springmin/packages/container/dotnet-buildtools-prereqs \
-            -f visibility=public
-          gh api /users/springmin/packages/container/dotnet-buildtools-prereqs --jq '.visibility'
+          echo "== repo package =="
+          gh api /repos/springmin/dotnet-buildtools-prereqs-docker/packages/container/dotnet-buildtools-prereqs 2>&1 | head -10 || true
+          gh api -X PATCH /repos/springmin/dotnet-buildtools-prereqs-docker/packages/container/dotnet-buildtools-prereqs \
+            -f visibility=public 2>&1 | head -10 || true
+          echo "== user package =="
+          gh api /users/springmin/packages/container/dotnet-buildtools-prereqs --jq '.visibility' 2>&1 || true
