@@ -1,25 +1,20 @@
-name: inspect openharmony package
+name: make openharmony package public
 
 on:
   workflow_dispatch:
 
 permissions:
-  packages: read
+  packages: write
 
 jobs:
-  inspect:
+  make-public:
     runs-on: ubuntu-latest
     steps:
-      - name: Inspect package endpoints
+      - name: Set GHCR package visibility
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -ux
-          echo "== /user/packages?package_type=container =="
-          gh api '/user/packages?package_type=container' 2>&1 | head -40 || true
-          echo "== /user/packages/container/dotnet-buildtools-prereqs =="
-          gh api '/user/packages/container/dotnet-buildtools-prereqs' 2>&1 | head -20 || true
-          echo "== /users/springmin/packages/container/dotnet-buildtools-prereqs =="
-          gh api '/users/springmin/packages/container/dotnet-buildtools-prereqs' 2>&1 | head -20 || true
-          echo "== versions =="
-          gh api '/user/packages/container/dotnet-buildtools-prereqs/versions' 2>&1 | head -20 || true
+          set -eux
+          gh api -X PATCH /users/springmin/packages/container/dotnet-buildtools-prereqs \
+            -f visibility=public
+          gh api /users/springmin/packages/container/dotnet-buildtools-prereqs --jq '.visibility'
