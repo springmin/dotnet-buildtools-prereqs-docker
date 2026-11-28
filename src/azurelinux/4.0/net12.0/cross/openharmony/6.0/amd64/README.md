@@ -1,7 +1,7 @@
 # OpenHarmony cross-compilation image
 
 This image provides the OpenHarmony Public SDK 6.0.0.47 (API 20), static
-OpenSSL 3.3.1 and ICU 75.1 builds, and the aarch64-linux-ohos toolchain
+OpenSSL 3.6.5 and ICU 75.1 builds, and the aarch64-linux-ohos toolchain
 wrappers. It is the image used by the OpenHarmony runtime-community leg
 (see dotnet/runtime#136206).
 
@@ -10,7 +10,7 @@ wrappers. It is the image used by the OpenHarmony runtime-community leg
 | Path | Contents |
 |------|----------|
 | `/opt/ohos-sdk/linux/native` | OpenHarmony SDK/NDK 6.0.0.47 (API 20), Linux x86_64 host + aarch64-linux-ohos target |
-| `/opt/ohos-assets/openssl` | static OpenSSL 3.3.1 |
+| `/opt/ohos-assets/openssl` | static OpenSSL 3.6.5 |
 | `/opt/ohos-assets/icu` | static ICU 75.1 |
 | `/opt/ohos-toolchain/bin` | `aarch64-linux-ohos-*` toolchain wrappers |
 
@@ -66,7 +66,7 @@ Android SDK. Those SDKs have separate licenses and are not redistributed here.
 | Component | Version |
 |-----------|---------|
 | OpenHarmony Public SDK | 6.0.0.47 (API 20) |
-| OpenSSL | 3.3.1 (static, `no-shared`) |
+| OpenSSL | 3.6.5 (static, `no-shared`) |
 | ICU | 75.1 (static) |
 
 ## Internal mirror / network isolation
@@ -78,7 +78,7 @@ mirror without editing the script:
 ```bash
 docker build \
   --build-arg OHOS_SDK_URL=https://netcorenativeassets.blob.core.windows.net/resource-packages/external/OpenHarmony/ohos-sdk-windows_linux-public-6.0.tar.gz \
-  --build-arg OPENSSL_URL=https://<storage>/.../openssl-3.3.1.tar.gz \
+  --build-arg OPENSSL_URL=https://<storage>/.../openssl-3.6.5.tar.gz \
   --build-arg ICU_URL=https://<storage>/.../icu4c-75_1-src.tgz \
   -t azurelinux-4.0-net12.0-cross-openharmony-6.0-amd64 .
 ```

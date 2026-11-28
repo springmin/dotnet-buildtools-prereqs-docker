@@ -12,12 +12,12 @@ License:
 Component notices:
   /opt/ohos-sdk/linux/*/NOTICE.txt
 
-OpenSSL 3.3.1
+OpenSSL 3.6.5
 -------------
 Source:
-  https://github.com/openssl/openssl/releases/download/openssl-3.3.1/openssl-3.3.1.tar.gz
+  https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz
 SHA256:
-  777cd596284c883375a2a7a11bf5d2786fc5413255efab20c50d6ffe6d020b7e
+  a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
 License:
   Apache License, Version 2.0
 License copy:
